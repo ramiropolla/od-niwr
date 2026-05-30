@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <a id="anchor">
+    <canvas id="canvas"></canvas>
+  </a>
+
+  <script src="od_niwr.js"></script>
+  <script>
+    let entry_num = 0;
+
+    function drawImage()
+    {
+      /* Get entry */
+      const entry = od_niwr[entry_num];
+      const date_str  = entry["date"];
+      const fbid      = entry["fbid"];
+      const title_str = entry["title"];
+      const rgb_data  = entry["data"];
+
+      /* Set page title */
+      document.title = title_str;
+
+      /* Set facebook link */
+      const anchor = document.getElementById("anchor");
+      anchor.href = `https://www.facebook.com/photo/?fbid=${fbid}`;
+
+      /* Get page geometry */
+      const client_w = document.documentElement.clientWidth;
+      const client_h = document.documentElement.clientHeight;
+      const client_min = Math.min(client_w, client_h);
+      const pixel_size = Math.floor(client_min / 7) - 2;
+      const new_size = pixel_size * 7;
+
+      /* Resize canvas */
+      const canvas = document.getElementById("canvas");
+      canvas.width = new_size;
+      canvas.height = new_size;
+
+      /* Draw pixels */
+      const ctx = canvas.getContext("2d");
+      for ( let i = 0; i < rgb_data.length; i++ )
+      {
+        for ( let j = 0; j < rgb_data[i].length; j++ )
+        {
+          ctx.fillStyle = rgb_data[i][j];
+          ctx.fillRect(j * pixel_size, i * pixel_size, pixel_size, pixel_size);
+        }
+      }
+    }
+
+    function choose_random_entry()
+    {
+      entry_num = Math.floor(Math.random() * od_niwr.length);
+    }
+
+    window.onload = function()
+    {
+      choose_random_entry();
+      drawImage();
+    }
+
+    window.onresize = function()
+    {
+      drawImage();
+    }
+  </script>
+</body>
+</html>
