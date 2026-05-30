@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.OdNiwr" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#333333</item>
+        <item name="colorPrimaryVariant">#1a1a1a</item>
+        <item name="colorOnPrimary">#ffffff</item>
+        <item name="colorSecondary">#666666</item>
+        <item name="android:windowBackground">#1a1a1a</item>
+    </style>
+</resources>
